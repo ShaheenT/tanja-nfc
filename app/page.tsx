@@ -1,65 +1,106 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+
+export default function VIPLandingPage() {
+  const [showConfetti, setShowConfetti] = useState(false);
+
+  const handleTap = () => {
+    setShowConfetti(true);
+    setTimeout(() => setShowConfetti(false), 1500);
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main className="min-h-screen flex flex-col items-center justify-start bg-[#1a264c] px-6 pt-12 relative">
+      {/* Banner + Profile */}
+      <div className="relative w-full max-w-sm h-44 mb-20">
+        {/* Banner Image */}
+        <img
+          src="/bgimg.jpeg"
+          alt="Banner"
+          className="w-full h-full object-cover rounded-xl shadow-md"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+
+        {/* Profile Image */}
+        <img
+          src="/tanja.jpeg"
+          alt="Tanja Rousalis"
+          className="w-32 h-32 rounded-full shadow-lg border-4 border-white object-cover absolute left-1/2 -bottom-16 transform -translate-x-1/2"
+        />
+      </div>
+
+      {/* Name and Title */}
+      <h1 className="text-3xl font-bold text-white mb-1 text-center">
+        Tanja Rousalis
+      </h1>
+      <p className="text-white text-lg font-medium mb-8 opacity-90 text-center">
+        Co-Founder Silvermist Academy
+      </p>
+
+      {/* VIP Buttons */}
+      <div className="w-full max-w-sm flex flex-col gap-4">
+        <a
+          href="https://www.linkedin.com/in/tanja-rousalis-1b12678b"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={handleTap}
+          className="w-full bg-white text-[#6f8f7a] font-semibold py-4 rounded-xl shadow-md active:scale-95 transition text-center"
+        >
+          LinkedIn
+        </a>
+
+        <a
+          href="mailto:tanjarousalis@example.com"
+          onClick={handleTap}
+          className="w-full bg-white text-[#6f8f7a] font-semibold py-4 rounded-xl shadow-md active:scale-95 transition text-center"
+        >
+          Email
+        </a>
+
+        <a
+          href="tel:+27612167644"
+          onClick={handleTap}
+          className="w-full bg-white text-[#6f8f7a] font-semibold py-4 rounded-xl shadow-md active:scale-95 transition text-center"
+        >
+          Contact
+        </a>
+
+        <a
+          href="https://wa.me/27612167644"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={handleTap}
+          className="w-full bg-green-500 text-white font-semibold py-4 rounded-xl shadow-md active:scale-95 transition text-center"
+        >
+          WhatsApp
+        </a>
+
+        <a
+          href="/book-appointment"
+          onClick={handleTap}
+          className="w-full bg-white text-[#6f8f7a] font-semibold py-4 rounded-xl shadow-md active:scale-95 transition text-center"
+        >
+          Book an Appointment
+        </a>
+      </div>
+
+      {/* Confetti on tap */}
+      {showConfetti && (
+        <div className="fixed inset-0 pointer-events-none z-50">
+          {[...Array(30)].map((_, i) => (
+            <div
+              key={i}
+              className="absolute w-2 h-2 bg-yellow-400 rounded-full animate-bounce"
+              style={{
+                top: Math.random() * 100 + "%",
+                left: Math.random() * 100 + "%",
+                animationDelay: `${Math.random()}s`,
+              }}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          ))}
         </div>
-      </main>
-    </div>
+      )}
+    </main>
   );
 }
